@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace dotnet_smk_telkom_2025.Controllers;
@@ -28,17 +29,23 @@ public class QuestionController : ControllerBase
   )
   {
     // Business logic: discount should be applied as int
-    int discountValue = int.Parse(discount); // <--- Crashes if input is not a number
-
-    int price = 1000;
-    int finalPrice = price - discountValue;
-
-    return Ok(new
+    if (discount.GetType() != typeof(int))
     {
-      originalPrice = price,
-      discount = discountValue,
-      finalPrice
-    });
+      return BadRequest("Invalid discount value");
+    }
+    else
+    {
+      int discountValue = int.Parse(discount); // <--- Crashes if input is not a number
+      int price = 1000;
+      int finalPrice = price - discountValue;
+      return Ok(new
+      {
+        originalPrice = price,
+        discount = discountValue,
+        finalPrice
+      });
+    }
+
   }
 
   /* ------------------------------- QUESTION 2 ------------------------------- */
@@ -73,10 +80,26 @@ public class QuestionController : ControllerBase
     //! DONT CHANGE THIS LINE
     var user = User.GetFromExternalSource(); // <--Simulate missing data
 
-    return Ok(new
+    if (user == null || string.IsNullOrWhiteSpace(user.Name))
     {
-      userInitial = user.GetInitial()
-    });
+      return BadRequest("Name is Required");
+    }
+
+    try
+    {
+      var initial = user.GetInitial();
+      return Ok(new
+      {
+        userInitial = initial
+      });
+    }
+    catch (Exception ex)
+    {
+      BadRequest(ex.Message);
+      throw;
+    }
+
+
   }
 
   /* ------------------------------- QUESTION 3 ------------------------------- */
@@ -86,8 +109,8 @@ public class QuestionController : ControllerBase
   */
   public class Question3RequestDto
   {
-    public int Price { get; set; }
-    public int DiscountPercent { get; set; }
+    public double Price { get; set; }
+    public double DiscountPercent { get; set; }
   }
 
   [HttpPost("question-3")]
@@ -96,8 +119,8 @@ public class QuestionController : ControllerBase
   )
   {
     // TODO: Business rule: apply discount based on % of price
-    int discount = requestDto.Price / requestDto.DiscountPercent; // <-- Wrong formula!
-    int finalPrice = requestDto.Price - discount;
+    double discount = requestDto.Price * (requestDto.DiscountPercent / 100);
+    double finalPrice = requestDto.Price - discount;
 
     return Ok(new
     {
@@ -136,13 +159,16 @@ public class QuestionController : ControllerBase
       // Members get 10% discount
       if (this.IsMember)
       {
-        // TODO: apply member discount
+        double discount = total * 0.1;
+        Console.WriteLine(discount);
+        total -= discount;
       }
 
       // If buying more than 5 books, apply additional 5% discount
       if (this.Quantity > 5)
       {
-        // TODO: apply bulk discount
+        double discount = total * 0.05;
+        total -= discount;
       }
 
       return total;
@@ -185,7 +211,16 @@ public class QuestionController : ControllerBase
 
       // TODO: calculate fee correctly
       // First 5 days: 1000 per day
+      if (daysLate <= 5)
+      {
+        fee = daysLate * 1000;
+      }
+
       // After 5 days: 2000 per day
+      else
+      {
+        fee = (5 * 1000) + ((daysLate - 5) * 2000);
+      }
 
       return fee;
     }
