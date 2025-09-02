@@ -1,6 +1,26 @@
+using dotnet_smk_telkom_2025.Infrastructure.Databases;
+using dotnet_smk_telkom_2025.Services;
+using dotnet_smk_telkom_2025.Repositories;
+using dotnet_smk_telkom_2025.Infrastructure.Middlewares;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddSingleton<InMemoryDbContext>();
+
+/* ------------------------------ Repositories ------------------------------ */
+builder.Services.AddScoped<AuthorStoreRepository>();
+builder.Services.AddScoped<BookStoreRepository>();
+builder.Services.AddScoped<CustomerStoreRepository>();
+builder.Services.AddScoped<AuthorQueryRepository>();
+builder.Services.AddScoped<BookQueryRepository>();
+builder.Services.AddScoped<CustomerQueryRepository>();
+
+/* -------------------------------- Services -------------------------------- */
+builder.Services.AddScoped<BookService>();
+builder.Services.AddScoped<CustomerService>();
+builder.Services.AddScoped<AuthorService>();
+
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -15,7 +35,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-
+app.UseMiddleware<ExceptionHandler>();
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
