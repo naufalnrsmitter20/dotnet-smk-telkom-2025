@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace dotnet_smk_telkom_2025.Models
 {
-    public class Customer
+    public class Customer : Base
     {
         [Key]
         public Guid CustomerId { get; set; }
@@ -12,6 +12,11 @@ namespace dotnet_smk_telkom_2025.Models
 
         [Required, EmailAddress]
         public required string Email { get; set; }
+
+
+        [Required, MinLength(6), MaxLength(100)]
+        public required string Password { get; set; }
+
 
         [MaxLength(20)]
         public required string Phone { get; set; }

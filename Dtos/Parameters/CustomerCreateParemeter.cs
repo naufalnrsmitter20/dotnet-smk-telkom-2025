@@ -12,6 +12,11 @@ namespace dotnet_smk_telkom_2025.Dtos.Parameters
         [Required, EmailAddress]
         public required string Email { get; set; }
 
+
+        [Required, MinLength(6), MaxLength(100)]
+        public required string Password { get; set; }
+
+
         [MaxLength(20)]
         public required string Phone { get; set; }
 
@@ -25,7 +30,8 @@ namespace dotnet_smk_telkom_2025.Dtos.Parameters
                 FullName = parameter.FullName,
                 Email = parameter.Email,
                 Phone = parameter.Phone,
-                Address = parameter.Address
+                Address = parameter.Address,
+                Password = parameter.Password
             };
         }
     }

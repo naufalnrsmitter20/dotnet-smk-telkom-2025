@@ -10,6 +10,8 @@ namespace dotnet_smk_telkom_2025.Dtos.Parameters
 
         [Required]
         public required Guid AuthorId { get; set; }
+        [Required]
+        public required Author Author { get; set; }
 
         [Range(0, 10000)]
         public decimal Price { get; set; }
@@ -36,7 +38,8 @@ namespace dotnet_smk_telkom_2025.Dtos.Parameters
                 Stock = parameter.Stock,
                 ISBN = parameter.ISBN,
                 CreatedAt = parameter.CreatedAt,
-                UpdatedAt = parameter.UpdatedAt
+                UpdatedAt = parameter.UpdatedAt,
+                Author = parameter.Author
             };
         }
     }

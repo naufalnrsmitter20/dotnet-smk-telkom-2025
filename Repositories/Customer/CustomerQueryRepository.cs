@@ -19,8 +19,18 @@ public class CustomerQueryRepository
         return InMemoryDb.Customers;
     }
 
-    public Customer FindOneById(Guid id)
+    public async Task<Customer?> FindOneByEmail(string email)
     {
-        return InMemoryDb.Customers.FirstOrDefault(u => u.CustomerId == id)!;
+        return await Task.FromResult(
+            InMemoryDb.Customers.FirstOrDefault(u => u.Email == email)
+        );
     }
+
+    public async Task<Customer?> FindOneById(Guid id)
+    {
+        return await Task.FromResult(
+            InMemoryDb.Customers.FirstOrDefault(u => u.CustomerId == id)
+        );
+    }
+
 }

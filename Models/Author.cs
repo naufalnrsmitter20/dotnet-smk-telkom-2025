@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace dotnet_smk_telkom_2025.Models
 {
-    public class Author
+    public class Author : Base
     {
         [Key]
         public Guid AuthorId { get; set; }
