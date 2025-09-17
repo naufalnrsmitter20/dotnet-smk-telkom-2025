@@ -24,7 +24,7 @@ public class BookService
     {
         var books = _bookQueryRepository.FindAll();
         var results = BookResult.MapModels(books);
-        return (null, results);
+        return (null, results)!;
     }
 
     public (IActionResult, BookResult) FindOneById(Guid id)
@@ -35,7 +35,7 @@ public class BookService
             throw new NotFoundException("Book not found");
         }
         var result = new BookResult(book);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, BookResult) Create(BookCreateParameter parameter)
@@ -44,7 +44,7 @@ public class BookService
         book = _bookStoreRepository.Create(book);
 
         var result = new BookResult(book);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, BookResult) Update(Guid id, BookUpdateParameter parameter)
@@ -58,7 +58,7 @@ public class BookService
         book = _bookStoreRepository.UpdateById(id, book);
 
         var result = new BookResult(book);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, BookResult) Delete(Guid id)
@@ -69,6 +69,6 @@ public class BookService
             throw new NotFoundException("Book not found");
         }
         _bookStoreRepository.DeleteById(id);
-        return (null, null);
+        return (null, null)!;
     }
 }

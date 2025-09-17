@@ -55,7 +55,7 @@ public class AuthorController : ControllerBase
     public ApiResponse Delete(Guid id)
     {
         _authorService.Delete(id);
-        return new ApiResponseData<AuthorResult>(null);
+        return new ApiResponseData<AuthorResult>(null!);
     }
 }
 

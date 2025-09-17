@@ -13,6 +13,9 @@ builder.Services.AddDbContext<SQLServerDBContext>(options =>
     options.UseSqlServer(builder.Configuration["DB:SQLServer:ConnectionString"]);
 });
 
+builder.Services.AddHttpContextAccessor(); // -> So controllers and utils can access HttpContext
+
+
 /* ------------------------------ Repositories ------------------------------ */
 builder.Services.AddScoped<AuthorStoreRepository>();
 builder.Services.AddScoped<BookStoreRepository>();
@@ -22,6 +25,7 @@ builder.Services.AddScoped<BookQueryRepository>();
 builder.Services.AddScoped<CustomerQueryRepository>();
 
 /* -------------------------------- Services -------------------------------- */
+builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<BookService>();
 builder.Services.AddScoped<CustomerService>();
 builder.Services.AddScoped<AuthorService>();
@@ -40,7 +44,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 app.UseMiddleware<ExceptionHandler>();
+app.UseMiddleware<AuthorizationMiddleware>();
+
 app.UseHttpsRedirection();
 
 app.UseAuthorization();

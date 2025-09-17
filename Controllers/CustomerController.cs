@@ -1,4 +1,5 @@
 using System.Net;
+using System.Threading.Tasks;
 using dotnet_smk_telkom_2025.Dtos.Parameters;
 using dotnet_smk_telkom_2025.Dtos.Results;
 using dotnet_smk_telkom_2025.Infrastructure.Dtos;
@@ -31,9 +32,9 @@ public class CustomerController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public ApiResponse FindOneById(Guid id)
+    public async Task<ApiResponse> FindOneById(Guid id)
     {
-        var (_, result) = _customerService.FindOneById(id);
+        var (_, result) = await _customerService.FindOneById(id);
         return new ApiResponseData<CustomerResult>(result);
     }
 
@@ -45,16 +46,16 @@ public class CustomerController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    public ApiResponse Update(Guid id, [FromBody] CustomerUpdateParameter parameter)
+    public async Task<ApiResponse> Update(Guid id, [FromBody] CustomerUpdateParameter parameter)
     {
-        var (_, result) = _customerService.Update(id, parameter);
+        var (_, result) = await _customerService.Update(id, parameter);
         return new ApiResponseData<CustomerResult>(result);
     }
 
     [HttpDelete("{id}")]
-    public ApiResponse Delete(Guid id)
+    public async Task<ApiResponse> Delete(Guid id)
     {
-        _customerService.Delete(id);
-        return new ApiResponseData<CustomerResult>(null);
+        await _customerService.Delete(id);
+        return new ApiResponseData<CustomerResult>(null!);
     }
 }

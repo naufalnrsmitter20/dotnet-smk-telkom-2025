@@ -55,6 +55,6 @@ public class BookController : ControllerBase
     public ApiResponse Delete(Guid id)
     {
         _bookService.Delete(id);
-        return new ApiResponseData<BookResult>(null);
+        return new ApiResponseData<BookResult>(null!);
     }
 }

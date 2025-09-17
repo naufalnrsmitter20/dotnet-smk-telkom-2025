@@ -22,7 +22,7 @@ public class AuthorService
     {
         var authors = _authorQueryRepository.FindAll();
         var results = AuthorResult.MapModels(authors);
-        return (null, results);
+        return (null, results)!;
     }
 
     public (IActionResult, AuthorResult) FindOneById(Guid id)
@@ -33,7 +33,7 @@ public class AuthorService
             throw new NotFoundException("Author not found");
         }
         var result = new AuthorResult(author);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, AuthorResult) Create(AuthorCreateParameter parameter)
@@ -42,7 +42,7 @@ public class AuthorService
         author = _authorStoreRepository.Create(author);
 
         var result = new AuthorResult(author);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, AuthorResult) Update(Guid id, AuthorUpdateParameter parameter)
@@ -56,7 +56,7 @@ public class AuthorService
         author = _authorStoreRepository.UpdateById(id, author);
 
         var result = new AuthorResult(author);
-        return (null, result);
+        return (null, result)!;
     }
 
     public (IActionResult, AuthorResult) Delete(Guid id)
@@ -67,6 +67,6 @@ public class AuthorService
             throw new NotFoundException("Author not found");
         }
         _authorStoreRepository.DeleteById(id);
-        return (null, null);
+        return (null, null)!;
     }
 }
